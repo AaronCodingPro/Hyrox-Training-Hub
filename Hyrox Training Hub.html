@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hyrox Training Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceee9;--surface:#fff;--ink:#16233b;--muted:#566176;--line:#cfd4cc;--accent:#e8501a;--accent-ink:#fff;--soft:#f6f7f4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121826;--surface:#1b2336;--ink:#eef0f4;--muted:#a3adc0;--line:#2f3a52;--accent:#ff6a35;--accent-ink:#111;--soft:#161e2f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121826;--surface:#1b2336;--ink:#eef0f4;--muted:#a3adc0;--line:#2f3a52;--accent:#ff6a35;--accent-ink:#111;--soft:#161e2f;color-scheme:dark}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(3rem,10vw,6.5rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5vw,3rem);font-weight:800}
+h3{font-size:1.4rem;font-weight:600}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{color:inherit;text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 12px;border-radius:6px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--accent);color:#fff;outline:none}
+header.hero{padding:56px 0 40px}
+.hero p{max-width:34em;font-size:1.2rem;color:var(--muted);margin:18px 0 0}
+.hero h1 span{display:block;color:var(--accent)}
+section{padding:48px 0;border-top:2px solid var(--ink)}
+section>.wrap>p.lead{color:var(--muted);max-width:40em;margin:10px 0 24px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);min-width:110px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.go,.tabs button{font:inherit;font-weight:600;border:0;border-radius:6px;cursor:pointer}
+button.go{background:var(--accent);color:var(--accent-ink);padding:11px 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:8px 16px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.out{margin-top:20px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.85rem;color:var(--muted)}
+tr.st td{background:var(--soft);font-weight:600}
+.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:clamp(3rem,9vw,5rem);line-height:1;color:var(--accent)}
+.note{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.days div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.days b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.15rem}
+.phases{display:grid;gap:8px;margin-top:6px}
+[hidden]{display:none!important}
+nav a[aria-current="page"]{background:var(--accent);color:#fff}
+.days a.card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.days a.card:hover,.days a.card:focus-visible{border-color:var(--accent);outline:none}
+.phases p{margin:0;padding:10px 14px;border-left:5px solid var(--accent);background:var(--soft)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:14px 18px;font-size:1.05rem}
+details div{padding:0 18px 16px}
+details ul{margin:6px 0 0;padding-left:20px}
+details li{margin:4px 0}
+footer{padding:28px 0 40px;border-top:2px solid var(--ink);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#home">Home</a><a href="#pacing">Pacing</a><a href="#plans">Training plans</a><a href="#predictor">Race predictor</a><a href="#swaps">No equipment?</a><a href="#mobility">Mobility</a><a href="#tips">Tips for a faster time</a><a href="#about">About me</a>
+</div></nav>
+
+<header class="hero" id="home"><div class="wrap">
+<h1>Train for Hyrox.<span>Race it smart.</span></h1>
+<p>Eight 1 km runs, eight stations, one clock. Plan your splits, follow a program, estimate your finish time and keep your body in one piece.</p>
+<div class="days" id="homeCards" style="margin-top:32px"></div>
+</div></header>
+
+<section id="pacing"><div class="wrap">
+<h2>Pacing calculator</h2>
+<p class="lead">Enter your goal finish time to get a target split for every run and station.</p>
+<div class="panel">
+<div class="row">
+<label>Goal time (minutes)<input id="goal" type="number" min="40" max="180" value="80"></label>
+<button class="go" id="goBtn">Calculate splits</button>
+</div>
+<div class="out scroll" id="pacingOut"></div>
+<p class="note">Splits use typical time shares for a mid-pack athlete (about 52% running, 48% stations). Shift time toward your weaker station and adjust.</p>
+</div></div></section>
+
+<section id="plans"><div class="wrap">
+<h2>Training plans</h2>
+<p class="lead">Pick your level and how many weeks you have until race day.</p>
+<div class="panel">
+<div class="tabs" id="lvl" role="group" aria-label="Level"></div>
+<div class="tabs" id="wks" role="group" aria-label="Plan length"></div>
+<label style="flex-direction:row;align-items:center;gap:8px;margin-bottom:14px"><input type="checkbox" id="noeq" style="min-width:0"> I don’t have a sled or SkiErg</label>
+<div id="planOut"></div>
+</div></div></section>
+
+<section id="predictor"><div class="wrap">
+<h2>Race time predictor</h2>
+<p class="lead">Estimate your finish from your 5K time and how strong you are on the stations.</p>
+<div class="panel">
+<div class="row">
+<label>5K time (min)<input id="m5" type="number" min="14" max="60" value="27"></label>
+<label>(sec)<input id="s5" type="number" min="0" max="59" value="0"></label>
+<label>Station strength
+<select id="str"><option value="30">New to sleds and wall balls</option><option value="23" selected>Train strength regularly</option><option value="18">Strong and Hyrox-experienced</option></select></label>
+<button class="go" id="predBtn">Predict my time</button>
+</div>
+<div class="out" id="predOut"></div>
+</div></div></section>
+
+<section id="swaps"><div class="wrap">
+<h2>No sled or SkiErg? Swap it.</h2>
+<p class="lead">Each swap trains the same quality as the station. Tick the box in the training plans to use these in your weekly program.</p>
+<div id="swapOut"></div>
+<p class="note">Do swap sets after a short run, not fresh, so you practise working with tired legs. Raise load or reps weekly, and use the same total time under tension as the station takes in a race (roughly 1–2 min for push, 2–3 min for pull, 4–5 min for SkiErg).</p>
+</div></section>
+
+<section id="mobility"><div class="wrap">
+<h2>Mobility and injury prevention</h2>
+<p class="lead">Hyrox mixes running with heavy, awkward work. These are the areas that complain first.</p>
+<div id="mob"></div>
+<p class="note">General fitness information, not medical advice. Stop if something hurts sharply and see a physio or doctor for pain that lasts.</p>
+</div></section>
+
+<section id="tips"><div class="wrap">
+<h2>Tips and tricks for a faster time</h2>
+<p class="lead">Most time is lost to bad pacing, long pauses and weak transitions, not a lack of fitness. Fix these first.</p>
+<div class="panel" style="margin-bottom:16px"><b>Official Hyrox site:</b> find race dates, locations, registration, divisions and the current rules at <a href="https://hyrox.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">hyrox.com</a>. Always check the official rulebook for weights and movement standards before race day.</div>
+
+<details open><summary>Pacing and strategy</summary><div><ul>
+<li>Start the first run 10–15 seconds per km slower than it feels. Everyone goes out too fast, and you pay for it by the sled push.</li>
+<li>Runs make up about half of your total time, so a faster steady run pace is the biggest lever you have.</li>
+<li>Split the race into 16 small tasks and only think about the next one.</li>
+<li>Never stop completely. Slow movement beats a pause, because restarting a heavy sled or a set costs more than it saves.</li>
+<li>Walk briskly through transitions and breathe. Do not sprint, and do not stand around.</li>
+</ul></div></details>
+
+<details><summary>Station by station</summary><div><ul>
+<li><b>SkiErg:</b> hinge at the hips and use your lats and core, not just your arms. Keep a steady rhythm rather than going all out.</li>
+<li><b>Sled push:</b> hips low, arms straight, short quick steps. Keep it moving.</li>
+<li><b>Sled pull:</b> sit back, brace your feet and pull hand over hand in a smooth rhythm without letting the rope go slack.</li>
+<li><b>Burpee broad jumps:</b> step back and step in if that saves energy, use small consistent jumps and keep your chest up.</li>
+<li><b>Rowing:</b> drive with the legs first, then lean back, then pull with the arms. Aim for a steady rate and watch your 500 m split.</li>
+<li><b>Farmers carry:</b> take short fast steps and avoid putting the handles down. Use chalk if allowed, and train your grip.</li>
+<li><b>Sandbag lunges:</b> keep an upright torso, steady pace and the bag secure on your shoulders.</li>
+<li><b>Wall balls:</b> break the reps into small sets before you fail (for example 15-15-10-10 and so on), and breathe on every rep.</li>
+</ul></div></details>
+
+<details><summary>Training that makes you faster</summary><div><ul>
+<li>Practise compromised running: do a station, then run 1 km at your target pace.</li>
+<li>Do a half or full race simulation every 3–4 weeks to test your pacing and nutrition.</li>
+<li>Work on your weakest station first. It is often where the biggest time savings are.</li>
+<li>Strength train twice a week, with a focus on legs, back and grip.</li>
+<li>Build an easy aerobic base. Most of your running should feel comfortable.</li>
+</ul></div></details>
+
+<details><summary>Race week and race day</summary><div><ul>
+<li>Do nothing new on race day: no new shoes, food, gels or warm-up.</li>
+<li>Wear shoes that handle both running and lifting, and test them in a long simulation first.</li>
+<li>Eat familiar carbs in the 2–3 hours before the start and sip fluids throughout the race. Decide your fuelling plan in advance.</li>
+<li>Warm up with easy cardio, dynamic mobility and a couple of light reps of the early stations.</li>
+<li>Learn the venue layout and station order beforehand so you don’t lose time wondering where to go.</li>
+</ul></div></details>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>About me</h2>
+<p class="lead">The person behind the site.</p>
+<div class="panel">
+<p style="margin-top:0">Hi, I’m Aaron. I’m 17 and live in Singapore. I’ve been going to the gym consistently for almost 2 years now. Outside of lifting, I love playing volleyball, and I enjoy sharing helpful fitness knowledge with others.</p>
+<p>I’ve been doing Hyrox for the past year and a half, and I have a real passion for fitness. I recently finished my second Hyrox, and it made me want to give something back to the community.</p>
+<p>That’s why I built this website. I want to help Hyrox athletes of every level get the most out of the sport: training smarter, recovering properly and finding the small improvements that make you faster on race day.</p>
+<p style="margin-bottom:0">Whether you’re preparing for your first race or chasing a new personal best, I hope you find something here that helps. Use the pacing calculator, try a training plan, and check the tips page before your next race. Good luck out there!</p>
+</div>
+<p class="note">Want to learn more about the sport itself? Visit the official Hyrox site at <a href="https://hyrox.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">hyrox.com</a>.</p>
+</div></section>
+
+<footer><div class="wrap">Hyrox is a registered trademark of its owners. This is an independent training resource. Official info: <a href="https://hyrox.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">hyrox.com</a></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(r).padStart(2,"0")};
+
+/* Pacing */
+const ST=[["SkiErg",6],["Sled Push",4.5],["Sled Pull",6],["Burpee Broad Jumps",7.5],["Rowing",7],["Farmers Carry",3.5],["Sandbag Lunges",7],["Wall Balls",6.5]];
+function pace(){
+ const g=Math.max(40,Math.min(180,+$("goal").value||80))*60;
+ let c=0,h='<table><thead><tr><th>Segment</th><th>Split</th><th>Running total</th></tr></thead><tbody>';
+ ST.forEach((s,i)=>{
+  const r=g*.065;c+=r;h+=`<tr><td>Run ${i+1} (1 km)</td><td>${fmt(r)}</td><td>${fmt(c)}</td></tr>`;
+  const t=g*s[1]/100;c+=t;h+=`<tr class="st"><td>${s[0]}</td><td>${fmt(t)}</td><td>${fmt(c)}</td></tr>`;
+ });
+ $("pacingOut").innerHTML=h+`</tbody></table><p class="note">Target run pace: ${fmt(g*.065)} per km.</p>`;
+}
+$("goBtn").onclick=pace;pace();
+
+/* Plans */
+const LV={
+ Beginner:{days:[["Mon","Easy run 30–40 min"],["Tue","Full-body strength + 2 stations"],["Thu","Intervals: 5 x 3 min hard"],["Sat","Station circuit at light weight"],["Sun","Long easy run or walk-run"]],tip:"Three hard days at most. Build the habit first."},
+ Intermediate:{days:[["Mon","Tempo run 40 min"],["Tue","Lower-body strength + sled work"],["Wed","Easy run 30 min + mobility"],["Thu","Intervals: 6 x 1 km at race pace"],["Sat","Half simulation: 4 runs + 4 stations"],["Sun","Long run 60–75 min"]],tip:"Keep one genuinely easy day between hard sessions."},
+ Advanced:{days:[["Mon","Threshold run + wall balls"],["Tue","Heavy strength + sled push/pull"],["Wed","Easy run 45 min"],["Thu","Compromised running: station then 1 km, x 6"],["Fri","Upper-body + SkiErg/row intervals"],["Sat","Full race simulation (every 3–4 weeks)"],["Sun","Long run 75–90 min"]],tip:"Plan a down week every 4th week to absorb the work."}
+};
+let lv="Beginner",wk=12;
+const sw=t=>$("noeq").checked?t.replace(/sled push\/pull/g,"heavy leg press + band or cable rows").replace(/sled work/g,"heavy leg press or loaded lunges").replace(/SkiErg\/row intervals/g,"band pulldown/row intervals"):t;
+function plan(){
+ const L=LV[lv],base=Math.round(wk*.4),build=Math.round(wk*.4),taper=1,peak=wk-base-build-taper;
+ const ph=[["Base",1,base,"Build running volume and learn station technique at light loads."],["Build",base+1,base+build,"Raise station weights, add race-pace intervals and half simulations."],["Peak",base+build+1,base+build+peak,"Full simulations, race-pace work, sharpen pacing and transitions."],["Taper",wk,wk,"Cut volume by about 40%, keep a few short fast efforts, sleep and eat well."]];
+ $("planOut").innerHTML=`<h3>${lv}, ${wk} weeks</h3><div class="phases">${ph.filter(p=>p[2]>=p[1]).map(p=>`<p><b>Weeks ${p[1]===p[2]?p[1]:p[1]+"–"+p[2]}: ${p[0]}.</b> ${p[3]}</p>`).join("")}</div><h3 style="margin-top:22px">Typical week</h3><div class="days">${L.days.map(d=>`<div><b>${d[0]}</b>${sw(d[1])}</div>`).join("")}</div><p class="note">${L.tip} No sled or SkiErg? Tick the box above or see the <a href="#swaps">swaps</a>.</p>`;
+}
+function tabs(id,items,cur,fn){
+ $(id).innerHTML="";
+ items.forEach(v=>{const b=document.createElement("button");b.textContent=id==="wks"?v+" weeks":v;b.setAttribute("aria-pressed",v===cur);b.onclick=()=>{fn(v);};$(id).appendChild(b)});
+}
+function draw(){tabs("lvl",Object.keys(LV),lv,v=>{lv=v;draw()});tabs("wks",[8,12,16],wk,v=>{wk=v;draw()});plan()}
+draw();
+
+$("noeq").onchange=plan;
+
+/* Swaps */
+const SW=[
+["SkiErg (1,000 m, about 4–5 min)","Pulling down and through with straight arms while braced.",["Resistance band or cable straight-arm pulldowns: 5 x 1 min hard, 1 min rest","Lat pulldown machine: 4 x 12 fast, controlled reps","Medicine ball or slam ball overhead slams: 5 x 40 s","Battle ropes (alternating waves): 6 x 30 s"]],
+["Sled Push (50 m, heavy)","Driving through the legs on a forward lean.",["Leg press or hack squat: 4 x 10 heavy, then 20 s hard run-in-place","Heavy walking lunges or goblet squats: 4 x 20 m","Plate push on a smooth floor or turf with a towel under it: 4 x 20 m","Car push in neutral (flat, safe space, with a spotter): 4 x 15 m","Hill sprints or incline treadmill walks: 6 x 30 s"]],
+["Sled Pull (50 m, heavy)","Pulling hand over hand while leaning back.",["Rope or towel pull with a loaded plate or bag on a smooth floor: 4 x 15 m","Seated cable row or band row: 4 x 12 heavy","Bent-over dumbbell or barbell rows: 4 x 10","Backwards walking with a resistance band around the hips: 4 x 20 m","Dead hangs or pull-ups: 4 sets to near failure"]]
+];
+$("swapOut").innerHTML=SW.map((s,i)=>`<details${i===0?" open":""}><summary>${s[0]}</summary><div><p style="margin:0">${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
+
+/* Predictor */
+function pred(){
+ const f5=(+$("m5").value||27)*60+(+$("s5").value||0),st=+$("str").value*60;
+ const pk=f5/5*1.1,run=pk*8,tr1=pk*.08+10,EX={"Sled Push":8,"Sled Pull":8,"Burpee Broad Jumps":6,"Wall Balls":8};
+ const rows=ST.map(s=>[s[0],st*s[1]/48,EX[s[0]]||0]),trT=tr1*8,exT=rows.reduce((a,r)=>a+r[2],0),tot=run+st+trT+exT;
+ $("predOut").innerHTML=`<div class="big">${fmt(tot)}</div><p class="note">Likely range ${fmt(tot*.95)} to ${fmt(tot*1.05)}</p>
+ <table><tbody><tr><td>8 km running (about ${fmt(f5/5*1.1)} per km)</td><td>${fmt(run)}</td></tr><tr><td>8 stations (working time)</td><td>${fmt(st)}</td></tr><tr><td>Roxzone: running from the IN zone to your station and back out (8 x ${fmt(tr1)})</td><td>${fmt(trT)}</td></tr><tr><td>Extra setup time (sleds, burpees, wall balls)</td><td>${fmt(exT)}</td></tr></tbody></table><div class="scroll"><table style="margin-top:14px"><thead><tr><th>Station</th><th>Estimated time</th></tr></thead><tbody>${rows.map(r=>`<tr class="st"><td>${r[0]}</td><td>${fmt(r[1]+r[2])}${r[2]?` (includes +${r[2]} s setup)`:""}</td></tr>`).join("")}</tbody></table></div>
+ <p class="note">Assumptions: running is 10% slower than your 5K pace because every run follows a hard station. Each Roxzone transition adds about 30–45 seconds depending on your pace, and the sled push, sled pull, burpee broad jumps and wall balls get 6–8 extra seconds each for lining up, setting the sled or rope and picking up the ball. Treat this as a starting point, then check it against a half simulation.</p>`;
+}
+$("predBtn").onclick=pred;pred();
+
+/* Mobility */
+const MOB=[
+["Hips and glutes",["90/90 hip switches, 2 x 8 each side","Couch stretch, 60 s per side","Glute bridge holds, 3 x 30 s"],"Tight hips shorten your stride and load the lower back during lunges and sled pushes."],
+["Ankles and calves",["Wall ankle mobilization, 2 x 10 each side","Slow calf raises off a step, 3 x 12","Soleus stretch with bent knee, 45 s per side"],"Stiff ankles hurt running economy and make burpee broad jumps harder on the knees."],
+["Knees",["Spanish squat or wall-sit holds, 4 x 30 s","Step-downs from a low box, 3 x 8","Backwards sled drags, 4 x 20 m"],"Build strength around the knee. Lunges and wall balls add up fast, so increase volume gradually."],
+["Lower back",["Cat-cow, 10 slow reps","Dead bug, 3 x 8 each side","Side plank, 3 x 30 s per side"],"Farmers carry and sandbag work reward a stiff, braced trunk rather than a flexible one."],
+["Shoulders and upper back",["Thoracic spine rotations, 2 x 8 each side","Band pull-aparts, 3 x 15","Doorway pec stretch, 45 s per side"],"SkiErg, sled pull and wall balls all ask a lot of the shoulders. Open the chest, strengthen the back."],
+["Warm-up before any session",["3 min easy cardio on the rower or bike","Leg swings and walking lunges, 10 each","2 light rounds of the day’s main movement"],"Spend 8 to 10 minutes here. It is the cheapest injury prevention there is."],
+["Weekly recovery habits",["One full rest day, not just an easy one","7 to 9 hours of sleep, especially after simulations","Add 5–10% weekly volume at most"],"Most injuries come from doing too much, too soon. Recovery is where the fitness shows up."]
+];
+$("mob").innerHTML=MOB.map((m,i)=>`<details${i===0?" open":""}><summary>${m[0]}</summary><div><p style="margin:0">${m[2]}</p><ul>${m[1].map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
+const PG=["home","pacing","plans","predictor","swaps","mobility","tips","about"];
+const DESC={pacing:"Target splits for every run and station.",plans:"8, 12 and 16 week programs by level.",predictor:"Estimate your finish time, Roxzone included.",swaps:"Replacements for the sled and SkiErg.",mobility:"Keep hips, knees, back and shoulders healthy.",tips:"Pacing, technique and race-day advice.",about:"Who built this site and why."};
+$("homeCards").innerHTML=[...document.querySelectorAll("nav a")].slice(1).map(a=>`<a class="card" href="${a.getAttribute("href")}"><b>${a.textContent}</b>${DESC[a.getAttribute("href").slice(1)]}</a>`).join("");
+function route(){
+ let p=location.hash.slice(1);if(!PG.includes(p))p="home";
+ PG.forEach(id=>{$(id).hidden=id!==p});
+ document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
